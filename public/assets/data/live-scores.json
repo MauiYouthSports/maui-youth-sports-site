@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T09:51:24.250Z",
+  "generatedAt": "2026-11-30T11:04:08.488Z",
   "source": "MYS Scores sheet (approved rows)",
   "rows": [
     {
@@ -33,6 +33,23 @@
       "urlOnMYS": "",
       "notes": "HHSAA Division II state championship at John Kauinana Stadium, Mililani High School. Kamehameha Maui wins the Division II title.",
       "sourceName": "HHSAA",
+      "meet": false,
+      "meetLine": ""
+    },
+    {
+      "id": "MYS-0113",
+      "dateISO": "2026-11-28",
+      "sportGroup": "Basketball",
+      "sport": "Girls Basketball · Varsity",
+      "away": "Kamehameha Maui",
+      "awayScore": "31",
+      "home": "Baldwin",
+      "homeScore": "54",
+      "status": "FINAL",
+      "href": "https://www.si.com/high-school/stats/hawaii/girls-basketball/games/7064249-kamehameha-maui-vs-baldwin",
+      "urlOnMYS": "",
+      "notes": "Maui Interscholastic League girls varsity basketball opener.",
+      "sourceName": "High School On SI",
       "meet": false,
       "meetLine": ""
     },
@@ -82,7 +99,7 @@
       "status": "FINAL",
       "href": "https://rankview.app/basketball/hi-hs-basketball-boys/game/5b744ed11adbe65d",
       "urlOnMYS": "",
-      "notes": "Seabury Hall improves to 4-1.",
+      "notes": "Seabury Hall improves to 3-1.",
       "sourceName": "RankView / MaxPreps",
       "meet": false,
       "meetLine": ""
