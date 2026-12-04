@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T08:29:53.138Z",
+  "generatedAt": "2026-12-04T15:32:03.101Z",
   "source": "MYS Scores sheet (approved rows)",
   "rows": [
     {
@@ -67,6 +67,40 @@
       "urlOnMYS": "",
       "notes": "MIL girls basketball.",
       "sourceName": "Digital Piko (MaxPreps)",
+      "meet": false,
+      "meetLine": ""
+    },
+    {
+      "id": "MYS-0118",
+      "dateISO": "2026-12-01",
+      "sportGroup": "Basketball",
+      "sport": "Boys Basketball · Varsity",
+      "away": "Maui High",
+      "awayScore": "45",
+      "home": "Lahainaluna",
+      "homeScore": "75",
+      "status": "FINAL",
+      "href": "https://www.maxpreps.com/hi/lahaina/lahainaluna-lunas/basketball/schedule/",
+      "urlOnMYS": "",
+      "notes": "Maui Interscholastic League boys varsity basketball.",
+      "sourceName": "MaxPreps",
+      "meet": false,
+      "meetLine": ""
+    },
+    {
+      "id": "MYS-0119",
+      "dateISO": "2026-12-01",
+      "sportGroup": "Basketball",
+      "sport": "Girls Basketball · Varsity",
+      "away": "Maui High",
+      "awayScore": "50",
+      "home": "Lahainaluna",
+      "homeScore": "55",
+      "status": "FINAL",
+      "href": "https://www.si.com/high-school/stats/hawaii/girls-basketball/games/7075943-maui-vs-lahainaluna",
+      "urlOnMYS": "",
+      "notes": "Maui Interscholastic League girls varsity basketball.",
+      "sourceName": "High School On SI / MaxPreps",
       "meet": false,
       "meetLine": ""
     },
