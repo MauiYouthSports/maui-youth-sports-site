@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T10:12:37.903Z",
+  "generatedAt": "2026-12-05T17:33:34.505Z",
   "source": "MYS Scores sheet (approved rows)",
   "rows": [
     {
@@ -54,6 +54,23 @@
       "meetLine": ""
     },
     {
+      "id": "MYS-0121",
+      "dateISO": "2026-12-03",
+      "sportGroup": "Basketball",
+      "sport": "Boys Basketball · Varsity",
+      "away": "Kamehameha Maui",
+      "awayScore": "41",
+      "home": "Konawaena",
+      "homeScore": "72",
+      "status": "FINAL",
+      "href": "https://www.maxpreps.com/hi/pukalani/kamehameha-maui-warriors/basketball/schedule/",
+      "urlOnMYS": "",
+      "notes": "Non-league boys basketball.",
+      "sourceName": "MaxPreps",
+      "meet": false,
+      "meetLine": ""
+    },
+    {
       "id": "MYS-0122",
       "dateISO": "2026-12-03",
       "sportGroup": "Basketball",
@@ -84,6 +101,23 @@
       "urlOnMYS": "",
       "notes": "Kaʻapuni Basketball Tournament. Mater Dei is from Santa Ana, Calif.",
       "sourceName": "MaxPreps",
+      "meet": false,
+      "meetLine": ""
+    },
+    {
+      "id": "MYS-0124",
+      "dateISO": "2026-12-03",
+      "sportGroup": "Basketball",
+      "sport": "Boys Basketball · Varsity",
+      "away": "Mater Dei",
+      "awayScore": "103",
+      "home": "Baldwin",
+      "homeScore": "47",
+      "status": "FINAL",
+      "href": "https://digitalpiko.com/island-scoreboard/",
+      "urlOnMYS": "",
+      "notes": "Kaʻapuni Basketball Tournament. Mater Dei is from Santa Ana, Calif.",
+      "sourceName": "Digital Piko",
       "meet": false,
       "meetLine": ""
     },
