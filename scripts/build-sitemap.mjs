@@ -15,13 +15,24 @@ function walk(dir, out = []) {
   return out;
 }
 
-function lastmod(file, html) {
+function contentLastmod(html) {
   const dates = [];
   for (const match of html.matchAll(/(?:datetime="|datePublished"\s*:\s*"|dateModified"\s*:\s*")(\d{4}-\d{2}-\d{2})/g)) {
     dates.push(match[1]);
   }
-  if (dates.length) return dates.sort().at(-1);
-  return statSync(file).mtime.toISOString().slice(0, 10);
+  if (!dates.length) return '';
+  return dates.sort().at(-1);
+}
+function previousEntries() {
+  try {
+    const xml = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+    return [...xml.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map((match) => ({ loc: match[1], lastmod: match[2] }));
+  } catch {
+    return [];
+  }
+}
+function freshLastmod(file, html) {
+  return contentLastmod(html) || statSync(file).mtime.toISOString().slice(0, 10);
 }
 
 function locFor(file) {
@@ -31,15 +42,32 @@ function locFor(file) {
   return ORIGIN + '/' + rel;
 }
 
-const urls = walk(ROOT.pathname).map((file) => {
-  const html = readFileSync(file, 'utf8');
-  return { loc: locFor(file), lastmod: lastmod(file, html) };
-}).sort((a, b) => a.loc.localeCompare(b.loc));
+// Published lastmod values stay put. Checkout timestamps are not content changes,
+// and rewriting them would mark unchanged pages as modified.
+const previous = previousEntries();
+const files = new Map(walk(ROOT.pathname).map((file) => [locFor(file), file]));
+const urls = [];
+const seen = new Set();
+for (const entry of previous) {
+  if (!files.has(entry.loc)) continue;
+  seen.add(entry.loc);
+  urls.push(entry);
+}
+const added = [];
+for (const [loc, file] of files) {
+  if (seen.has(loc)) continue;
+  added.push({ loc, lastmod: freshLastmod(file, readFileSync(file, 'utf8')) });
+}
+added.sort((a, b) => a.loc.localeCompare(b.loc));
+urls.push(...added);
 
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
   + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + urls.map((u) => `  <url><loc>${u.loc.replaceAll('&', '&amp;')}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')
   + '\n</urlset>\n';
 
-writeFileSync(new URL('../public/sitemap.xml', import.meta.url), xml);
+const sitemapFile = new URL('../public/sitemap.xml', import.meta.url);
+let previousXml = '';
+try { previousXml = readFileSync(sitemapFile, 'utf8'); } catch { /* first sitemap */ }
+if (previousXml !== xml) writeFileSync(sitemapFile, xml);
 console.log('sitemap', urls.length, 'urls');

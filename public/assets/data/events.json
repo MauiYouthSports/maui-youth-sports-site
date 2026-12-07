@@ -1674,5 +1674,57 @@
     "url": "/events/lahainaluna-kulanihakoi-canceled-october-2-2026/",
     "supportingSources": [],
     "currentStatus": "canceled"
+  },
+  {
+    "slug": "pukalani-skate-jam-2026-11-28",
+    "title": "Pukalani Skate Jam",
+    "sports": [
+      "skateboarding"
+    ],
+    "organization": "One Love Skate and the County of Maui Department of Parks and Recreation",
+    "start": "2026-11-28",
+    "end": "2026-11-28",
+    "startTime": "14:45",
+    "endTime": "18:00",
+    "time": "2:45–6 p.m. HST",
+    "details": "Community skate jam with a beginner lesson, skill-level contests, Best Trick, food, games and prizes. Helmets are required.",
+    "source": "https://oneloveskate.org/updates/pukalani-skate-jam-2026",
+    "location": "Upcountry (Pukalani) Skate Park",
+    "url": "/events/pukalani-skate-jam-2026-11-28/",
+    "verified": "2026-12-07",
+    "updated": "2026-12-07",
+    "kind": "session",
+    "listingCategory": "community",
+    "verificationState": "verified-published-information",
+    "supportingSources": [
+      "https://www.oneloveskate.org/lifegroups",
+      "https://www.mauicounty.gov/parks"
+    ],
+    "eventSchema": true,
+    "organizers": [
+      {
+        "name": "One Love Skate",
+        "url": "https://www.oneloveskate.org/lifegroups"
+      },
+      {
+        "name": "County of Maui Department of Parks and Recreation",
+        "url": "https://www.mauicounty.gov/parks"
+      }
+    ],
+    "image": "/assets/events/pukalani-skate-jam-2026-11-28.webp",
+    "imageFallback": "/assets/hero/sports/skateboarding-hero.webp",
+    "placeName": "Upcountry (Pukalani) Skate Park",
+    "address": {
+      "streetAddress": "91 Pukalani St.",
+      "addressLocality": "Pukalani",
+      "addressRegion": "HI",
+      "addressCountry": "US"
+    },
+    "isFree": true,
+    "price": 0,
+    "priceCurrency": "USD",
+    "offerUrl": "https://oneloveskate.org/updates/pukalani-skate-jam-2026",
+    "eventStatus": "EventScheduled",
+    "attendanceMode": "Offline"
   }
 ]

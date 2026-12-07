@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { buildEventJsonLd, upsertEventJsonLd } from './event-jsonld.mjs';
 
 const PUBLIC = new URL('../public/', import.meta.url).pathname;
 const ALIASES = {
@@ -106,6 +107,20 @@ function listedPlaces(html) {
   }
   return items;
 }
+function itemIdentity(item) {
+  const nested = item && item.item ? `${item.item['@type'] || ''}:${item.item.name || ''}` : '';
+  return `${item && item.name || ''}|${item && item.url || ''}|${nested}`;
+}
+function sameItemList(prev, items) {
+  if (!Array.isArray(prev) || prev.length !== items.length) return false;
+  const left = prev.map(itemIdentity).sort();
+  const right = items.map(itemIdentity).sort();
+  return left.every((key, index) => key === right[index]);
+}
+function writeIfChanged(file, html) {
+  if (existsSync(file) && readFileSync(file, 'utf8') === html) return;
+  writeFileSync(file, html);
+}
 function withItemList(html, slug) {
   const items = programs(html);
   const seen = new Set(items.map((item) => item.name));
@@ -133,7 +148,11 @@ function withItemList(html, slug) {
       const parsed = JSON.parse(json);
       if (parsed['@type'] === 'CollectionPage' || (parsed.mainEntity && parsed.mainEntity['@type'] === 'ItemList')) {
         replaced = true;
-        return items.length ? tag : '';
+        if (!items.length) return '';
+        // Same programs keep the published list, including its order.
+        const prev = parsed.mainEntity && parsed.mainEntity.itemListElement;
+        const same = sameItemList(prev, items) && parsed.name === name && parsed.url === data.url && (parsed.dateModified || '') === (data.dateModified || '');
+        return same ? whole : tag;
       }
     } catch {
       /* leave unrelated scripts alone */
@@ -153,6 +172,9 @@ function highlightMarkup(items) {
   }).join('') + '<p><a class="morelink" href="/highlights/">See all highlights</a></p>';
 }
 function fillHighlights(html, slug, stories) {
+  // sport-highlights.js refreshes a rendered list in the browser.
+  const open = html.match(/<div\b[^>]*\bid="sport-highlights"[^>]*>/);
+  if (open && /data-rendered="[^"]+"/.test(open[0])) return html;
   const items = stories.filter((e) => e && e.slug && (e.sports || []).some((tag) => norm(tag) === slug))
     .sort((a, b) => String(b.published || '').localeCompare(String(a.published || '')))
     .slice(0, 5);
@@ -166,6 +188,7 @@ function fillHighlights(html, slug, stories) {
   });
 }
 function hubLinks(html, sports) {
+  const existingMatch = html.match(/<p class="sport-hub-links">[\s\S]*?<\/p>/);
   const without = html.replace(/<p class="sport-hub-links">[\s\S]*?<\/p>/g, '');
   const needed = [];
   for (const slug of sports) {
@@ -173,11 +196,19 @@ function hubLinks(html, sports) {
     if (without.includes(`href="/sports/${slug}/`) || without.includes(`href="/sports/${slug}"`)) continue;
     if (!needed.includes(slug)) needed.push(slug);
   }
-  if (!needed.length) return without;
+  if (existingMatch) {
+    // Keep a published hub-link box. An in-story mention is not a reason to remove it.
+    const box = existingMatch[0];
+    const missing = needed.filter((slug) => !box.includes(`href="/sports/${slug}/`) && !box.includes(`href="/sports/${slug}"`));
+    if (!missing.length) return html;
+    const extra = missing.map((slug) => `<a href="/sports/${slug}/">More ${PHRASE[slug]} on Maui</a>`).join(' ');
+    return html.replace(box, box.replace('</p>', ` ${extra}</p>`));
+  }
+  if (!needed.length) return html;
   const box = '<p class="sport-hub-links">' + needed.map((slug) => `<a href="/sports/${slug}/">More ${PHRASE[slug]} on Maui</a>`).join(' ') + '</p>';
-  if (without.includes('</article>')) return without.replace('</article>', box + '</article>');
-  if (without.includes('</main>')) return without.replace('</main>', box + '</main>');
-  return without;
+  if (html.includes('</article>')) return html.replace('</article>', box + '</article>');
+  if (html.includes('</main>')) return html.replace('</main>', box + '</main>');
+  return html;
 }
 function ensureSlots(html) {
   let next = html.replace(/<p class="hub-checked"[^>]*>[\s\S]*?<\/p>/, (el) => {
@@ -196,6 +227,17 @@ const stories = JSON.parse(readFileSync(join(PUBLIC, 'assets/data/highlights.jso
 const events = JSON.parse(readFileSync(join(PUBLIC, 'assets/data/events.json'), 'utf8'));
 const eventSports = new Map(events.map((e) => [e.slug, (e.sports || []).map(norm)]));
 
+function schemaForEvent(slug) {
+  const event = events.find((entry) => entry.slug === slug);
+  if (!event || event.eventSchema !== true) return [];
+  return [buildEventJsonLd(event)];
+}
+function schemasForSport(slug) {
+  return events
+    .filter((event) => event.eventSchema === true && (event.sports || []).map(norm).includes(slug))
+    .map((event) => buildEventJsonLd(event));
+}
+
 for (const slug of readdirSync(join(PUBLIC, 'sports'))) {
   const file = join(PUBLIC, 'sports', slug, 'index.html');
   if (!existsSync(file)) continue;
@@ -203,10 +245,11 @@ for (const slug of readdirSync(join(PUBLIC, 'sports'))) {
   html = withItemList(html, slug);
   html = fillHighlights(html, slug, stories);
   html = ensureSlots(html);
+  html = upsertEventJsonLd(html, schemasForSport(slug));
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
   const hasFaqSchema = html.includes('"@type":"FAQPage"') || html.includes('"@type": "FAQPage"');
   if (hasFaqSchema && !html.includes('data-faq')) throw new Error('FAQPage emitted on ' + slug);
-  writeFileSync(file, html);
+  writeIfChanged(file, html);
 }
 
 function sportsForHighlight(slug) {
@@ -224,8 +267,9 @@ function linkPages(dir, sportsOf) {
     const file = join(parent, yearOrSlug, 'index.html');
     const nested = join(parent, yearOrSlug);
     if (existsSync(file)) {
-      const html = hubLinks(readFileSync(file, 'utf8'), sportsOf(yearOrSlug));
-      writeFileSync(file, html);
+      let html = hubLinks(readFileSync(file, 'utf8'), sportsOf(yearOrSlug));
+      if (dir === 'events') html = upsertEventJsonLd(html, schemaForEvent(yearOrSlug));
+      writeIfChanged(file, html);
     } else if (yearOrSlug !== 'index.html') {
       const inner = join(nested);
       if (!existsSync(inner)) continue;
@@ -233,7 +277,9 @@ function linkPages(dir, sportsOf) {
         for (const slug of readdirSync(inner)) {
           const page = join(inner, slug, 'index.html');
           if (!existsSync(page)) continue;
-          writeFileSync(page, hubLinks(readFileSync(page, 'utf8'), sportsOf(slug)));
+          let html = hubLinks(readFileSync(page, 'utf8'), sportsOf(slug));
+          if (dir === 'events') html = upsertEventJsonLd(html, schemaForEvent(slug));
+          writeIfChanged(page, html);
         }
       } catch {
         /* not a directory */
