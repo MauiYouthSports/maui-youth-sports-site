@@ -1,5 +1,45 @@
 [
   {
+    "slug": "rfm-12u-football-fundraiser-2026-12-09",
+    "title": "RFM 12U Football Fundraiser — Chow Fun Lunch Delivery",
+    "sports": [
+      "football"
+    ],
+    "organization": "Rebel Football Maui",
+    "kind": "session",
+    "listingCategory": "community",
+    "start": "2026-12-09",
+    "end": "2026-12-09",
+    "startTime": "11:00",
+    "time": "Delivery Wednesday, Dec. 9, starting at 11 a.m. HST. Place orders by Tuesday, Dec. 8 at 3 p.m.",
+    "location": "Central Maui Baseyard or your job site",
+    "placeName": "Central Maui Baseyard or your job site",
+    "cost": "$12 chow fun bowl, soda included",
+    "details": "Rebel Football Maui 12U football fundraiser. Lunch delivery pre-sale of $12 chow fun bowls, soda included. Delivery Wednesday, Dec. 9, starting at 11 a.m., to Central Maui Baseyard or your job site. Text Tia your delivery location to make arrangements. Place your order by Tuesday, Dec. 8 at 3 p.m. Call or text Tia at 808-740-4001. Venmo @RFM_football. Proceeds help cover team travel and tournament costs for the Snoop Youth Football League, Dec. 19–21, in Los Angeles.",
+    "contact": {
+      "name": "Tia",
+      "phone": "808-740-4001"
+    },
+    "flyerImage": "/assets/events/rfm-football-fundraiser-640.webp",
+    "flyerCredit": "Rebel Football Maui",
+    "image": "/assets/events/rfm-football-fundraiser-640.webp",
+    "imageFallback": "/assets/hero/sports/football-hero.webp",
+    "eventSchema": true,
+    "organizers": [
+      {
+        "name": "Rebel Football Maui"
+      }
+    ],
+    "price": 12,
+    "priceCurrency": "USD",
+    "eventStatus": "EventScheduled",
+    "attendanceMode": "Offline",
+    "verified": "2026-12-07",
+    "updated": "2026-12-07",
+    "verificationState": "verified-published-information",
+    "url": "/events/rfm-12u-football-fundraiser-2026-12-09/"
+  },
+  {
     "slug": "fall-youth-flag-football-2026",
     "title": "Fall Youth Flag Football",
     "sports": [
