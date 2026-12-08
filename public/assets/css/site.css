@@ -188,3 +188,7 @@
  #scores .scoreline strong{font-size:22px}
  #scores-section .morelink{margin-top:2px}
 }
+
+#rfm-football-psa img{max-width:100%;height:auto;border-radius:10px;display:block}
+#rfm-football-psa h2{margin:8px 0 10px}
+#rfm-football-psa .pill{margin-top:6px}
