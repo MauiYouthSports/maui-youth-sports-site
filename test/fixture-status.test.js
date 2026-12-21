@@ -218,10 +218,16 @@ function statusMap(document) {
 
 async function render() {
   const document = buildDocument();
+  const fixtures = fs.readFileSync('public/assets/data/mil-fixtures.json', 'utf8');
   const sandbox = {
     window: {},
     document,
-    fetch: async () => ({ ok: true, text: async () => csv }),
+    fetch: async (url) => {
+      if (String(url).indexOf('mil-fixtures.json') >= 0) {
+        return { ok: true, json: async () => JSON.parse(fixtures), text: async () => fixtures };
+      }
+      return { ok: true, text: async () => csv };
+    },
     console
   };
   vm.createContext(sandbox);

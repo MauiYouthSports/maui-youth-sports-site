@@ -3,6 +3,7 @@
    scores.json is only a fallback when the sheet cannot be read. */
 (function(){
 'use strict';
+var seedFixtures=null;
 var TABLES=document.querySelectorAll('.fixture-table');
 var EVENTS=document.querySelectorAll('[data-event] [data-event-status], [data-event][data-event-status]');
 if(!TABLES.length&&!document.querySelector('[data-final-score]')&&!document.querySelector('.fixture-table')&&!document.querySelector('main h1')){
@@ -203,7 +204,14 @@ function apply(map,authoritative,rows){
     var found=lookup(map,date,sport,left,right);
     if(!found&&seedSide(left)&&seedSide(right)){
       var div=divisionOf(title);
-      if(sport&&div)found=uniqueGame(rows.filter(function(g){return sameSlot(g,date,sport,div);}));
+      /* A seed-labeled playoff page may take the day's only score for its
+         division only when that day has exactly one seed fixture in the division.
+         Otherwise one published score is copied onto every bracket page
+         (Oct 21 and Oct 22 DII girls volleyball each had two seed games). */
+      if(sport&&div&&seedFixtures){
+        var slots=seedFixtures.filter(function(f){return f.date===date&&sportOf((f.sport||'')+' '+(f.division||''))===sport&&divisionOf(f.division||'')===div&&(seedSide(f.home)||seedSide(f.away));});
+        if(slots.length===1)found=uniqueGame(rows.filter(function(g){return sameSlot(g,date,sport,div);}));
+      }
     }
     if(found){
       var value=line(found);
@@ -216,7 +224,9 @@ function fallback(){
   return fetch('/assets/data/scores.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('scores');return r.json();}).then(function(rows){if(Array.isArray(rows))apply(indexScores(rows),false,rows);}).catch(function(){});
 }
 var loader=window.MYSScores&&window.MYSScores.load?window.MYSScores.load():Promise.resolve(null);
-Promise.resolve(loader).then(function(rows){
+var fixturesLoader=fetch('/assets/data/mil-fixtures.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(f){seedFixtures=Array.isArray(f)?f:null;}).catch(function(){seedFixtures=null;});
+Promise.all([Promise.resolve(loader).catch(function(){return null;}),fixturesLoader]).then(function(res){
+  var rows=res[0];
   if(Array.isArray(rows)&&rows.length)apply(indexScores(rows),true,rows);
   else return fallback();
 }).catch(function(){return fallback();});
