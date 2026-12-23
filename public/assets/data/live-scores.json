@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T14:43:17.311Z",
+  "generatedAt": "2026-12-23T14:31:13.505Z",
   "source": "MYS Scores sheet (approved rows)",
   "rows": [
     {
@@ -390,6 +390,40 @@
       "urlOnMYS": "",
       "notes": "MIL boys soccer, Saturday at Keōpūolani. Kīhei Charter and Kūlanihākoʻi tie 3-3.",
       "sourceName": "Kīhei Charter Athletics (AD reply)",
+      "meet": false,
+      "meetLine": ""
+    },
+    {
+      "id": "MYS-0261",
+      "dateISO": "2026-12-19",
+      "sportGroup": "Basketball",
+      "sport": "Boys Basketball · Varsity",
+      "away": "Haleakalā Waldorf",
+      "awayScore": "15",
+      "home": "Hāna",
+      "homeScore": "69",
+      "status": "FINAL",
+      "href": "https://www.scoringlive.com/boysbasketball/gamesummary.php?gameid=38910",
+      "urlOnMYS": "",
+      "notes": "Boys basketball, Saturday 9:00 AM at South Maui Gym. Hāna wins 69-15. Quarters: Hāna 29-15-13-12, Haleakalā Waldorf 3-4-4-4. Hāna: Ulumana Cantero 26, Naaualii Lind 13, Ace Akiu 11. Haleakalā Waldorf: Kai Garee 9, Elvis Fisher 6.",
+      "sourceName": "Haleakalā Waldorf Athletics (AD reply)",
+      "meet": false,
+      "meetLine": ""
+    },
+    {
+      "id": "MYS-0262",
+      "dateISO": "2026-12-19",
+      "sportGroup": "Basketball",
+      "sport": "Girls Basketball · Varsity",
+      "away": "Haleakalā Waldorf",
+      "awayScore": "20",
+      "home": "Hāna",
+      "homeScore": "28",
+      "status": "FINAL",
+      "href": "https://www.scoringlive.com/girlsbasketball/gamesummary.php?gameid=38912",
+      "urlOnMYS": "",
+      "notes": "Girls basketball, Saturday 10:30 AM at South Maui Gym. Hāna wins 28-20. Quarters: Hāna 7-2-6-13, Haleakalā Waldorf 5-7-3-5. Hāna: Kukuiola Kalalau 9, Camryn Williams 9. Haleakalā Waldorf: Rylie Franks 10.",
+      "sourceName": "Haleakalā Waldorf Athletics (AD reply)",
       "meet": false,
       "meetLine": ""
     },
